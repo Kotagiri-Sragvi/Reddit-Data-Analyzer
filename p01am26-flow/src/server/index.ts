@@ -379,7 +379,7 @@ async function executeHarvest(payload: ConfigPayload) {
       let activeCount = 0;
       let deadCount = 0;
 
-      const SUB_CHUNK_SIZE = 5;
+      const SUB_CHUNK_SIZE = 8;
       for (let i = 0; i < rawIds.length; i += SUB_CHUNK_SIZE) {
         if (isNearTimeout()) {
           console.log(

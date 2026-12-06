@@ -269,7 +269,7 @@ def extract_subreddit_history(
                 consecutive_failures += 1
                 log_msg(
                     "EXTRACTOR",
-                    f"⚠️ No response for batch {batch_id_tag} (Attempt {consecutive_failures}/3). "
+                    f"⚠️ No response for batch {batch_id_tag} (Attempt {consecutive_failures}/5). "
                     f"Backing off {backoff_sec:.0f}s...",
                 )
                 time.sleep(backoff_sec)
@@ -277,7 +277,7 @@ def extract_subreddit_history(
                 current_batch_size = max(5, current_batch_size // 2)
 
                 if consecutive_failures >= 5:
-                    log_msg("EXTRACTOR", "🔄 3 consecutive timeouts — forcing Devvit Playtest tunnel restart...")
+                    log_msg("EXTRACTOR", "🔄 5 consecutive timeouts — forcing Devvit Playtest tunnel restart...")
                     launcher.stop()
                     time.sleep(3.0)
                     launcher.start(startup_wait_sec=12.0)
